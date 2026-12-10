@@ -31,7 +31,7 @@ Três categorias de demonstração (Matemática, Ciências, Geografia) são cria
 Requisitos: Python 3.10+ e pip.
 
 ```bash
-git clone https://github.com/SEU-USUARIO/quizeduca.git
+git clone https://github.com/Lucxx404/quizeduca.git
 cd quizeduca
 
 python -m venv .venv
