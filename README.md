@@ -1,6 +1,6 @@
 # QuizEduca 🧠
 
-[![CI](https://github.com/SEU-USUARIO/quizeduca/actions/workflows/ci.yml/badge.svg)](https://github.com/SEU-USUARIO/quizeduca/actions/workflows/ci.yml)
+[![CI](https://github.com/Lucxx404/quizeduca/actions/workflows/ci.yml/badge.svg)](https://github.com/Lucxx404/quizeduca/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Flask](https://img.shields.io/badge/flask-3.1-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
