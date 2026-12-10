@@ -114,7 +114,7 @@ Excluir uma categoria ou quiz remove em cascata seus itens filhos.
 
 ## Autor
 
-**Lucas Emanuel de Souza Santos** — Engenharia de Software, Universidade Veiga de Almeida (UVA), Rio de Janeiro/RJ.
+Lucas Santos — Engenharia de Software, Universidade Veiga de Almeida (UVA), Rio de Janeiro/RJ.
 
 ## Licença
 
