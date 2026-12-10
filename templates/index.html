@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}QuizEduca | Aprenda brincando{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 mb-5">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <span class="eyebrow">CONHECIMENTO EM JOGO</span>
+      <h1 class="display-4 fw-bold mt-2">Aprender pode ser uma aventura!</h1>
+      <p class="lead mt-3">Escolha um tema, responda às perguntas e descubra tudo o que você já sabe.</p>
+      <a href="#categorias" class="btn btn-light btn-lg mt-2">Explorar quizzes <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="col-lg-4 text-center d-none d-lg-block"><div class="hero-art">🧠<br>💡📚</div></div>
+  </div>
+</section>
+<div class="d-flex justify-content-between align-items-end mb-3" id="categorias">
+  <div><span class="eyebrow">ESCOLHA SEU DESAFIO</span><h2 class="fw-bold">Categorias</h2></div>
+  <span class="text-muted">{{ categories|length }} temas</span>
+</div>
+<div class="row g-4">
+{% for cat in categories %}
+  <div class="col-md-6 col-lg-4">
+    <a class="category-card" href="{{ url_for('category', category_id=cat.id) }}">
+      <div class="category-icon">{{ {'Matemática':'🔢','Ciências':'🔬','Geografia':'🌎','História':'🏛️','Português':'📖'}.get(cat.name, '⭐') }}</div>
+      <h3>{{ cat.name }}</h3><p>{{ cat.description }}</p><span class="card-link">Ver quizzes →</span>
+    </a>
+  </div>
+{% else %}
+  <p>Nenhuma categoria cadastrada ainda.</p>
+{% endfor %}
+</div>
+<section class="tip-box mt-5"><strong>✨ Dica:</strong> leia cada pergunta com calma. O importante é aprender e se divertir!</section>
+{% endblock %}

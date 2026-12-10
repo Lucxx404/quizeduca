@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}{{ quiz.title }} | QuizEduca{% endblock %}
+{% block content %}
+<a href="{{ url_for('category', category_id=quiz.category_id) }}" class="back-link">← Voltar</a>
+<div class="quiz-header mt-3 mb-4"><span class="eyebrow">{{ quiz.category.name }}</span><h1 class="fw-bold">{{ quiz.title }}</h1><p class="text-muted">{{ quiz.description }}</p><div class="progress"><div id="progress" class="progress-bar" style="width:0%"></div></div><small id="progress-label" class="text-muted">0 de {{ questions|length }} respondidas</small></div>
+<form method="post" id="quiz-form">
+{% for q in questions %}
+  <section class="question-card mb-3">
+    <div class="question-number">PERGUNTA {{ loop.index }} DE {{ questions|length }}</div>
+    <h2>{{ q.text }}</h2>
+    <div class="options">
+    {% for opt in q.options %}
+      <label class="option"><input type="radio" name="{{ q.id }}" value="{{ opt.id }}" required><span>{{ opt.text }}</span></label>
+    {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+<button class="btn btn-primary btn-lg mt-2" type="submit">Finalizar e ver resultado</button>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Seu resultado | QuizEduca{% endblock %}
+{% block content %}
+<div class="result-hero text-center p-4 p-md-5 mb-4">
+  <div class="result-emoji">{% if total and score == total %}🏆{% elif score > 0 %}🌟{% else %}💪{% endif %}</div>
+  <span class="eyebrow">QUIZ CONCLUÍDO</span><h1 class="fw-bold">Mandou bem!</h1>
+  <div class="score">{{ score }} <small>/ {{ total }}</small></div>
+  <p>{{ 'Parabéns! Você acertou todas!' if total and score == total else 'Continue praticando. Cada tentativa é uma oportunidade de aprender!' }}</p>
+  <a href="{{ url_for('category', category_id=quiz.category_id) }}" class="btn btn-primary">Tentar outro quiz</a>
+</div>
+<h2 class="fw-bold mb-3">Revisão das respostas</h2>
+{% for item in results %}
+<div class="review-card mb-2"><div class="d-flex justify-content-between gap-3"><strong>{{ loop.index }}. {{ item.question }}</strong><span>{{ '✅' if item.correct else '📘' }}</span></div><p class="mb-1 mt-2 text-muted">Sua resposta: {{ item.chosen }}</p>{% if not item.correct %}<p class="mb-0 text-success">Resposta correta: {{ item.answer }}</p>{% else %}<p class="mb-0 text-success">Resposta correta! Muito bem!</p>{% endif %}</div>
+{% endfor %}
+{% endblock %}
